@@ -1,0 +1,19 @@
+# Lead Gen System — Python Dependencies
+# Install with: pip install -r requirements.txt
+
+# ── Core Scraping ──────────────────────────────────────────────
+selenium>=4.18.0
+undetected-chromedriver>=3.5.5      # stealth Chrome driver — primary anti-detection
+beautifulsoup4>=4.12.0
+lxml>=5.1.0                         # faster HTML parser for BS4
+requests>=2.31.0                    # fast scraper (no browser needed for ~60% of sites)
+urllib3>=2.2.0
+charset-normalizer>=3.3.0           # encoding detection for requests
+
+# ── Google Sheets ──────────────────────────────────────────────
+gspread>=6.0.0
+google-auth>=2.28.0
+google-auth-oauthlib>=1.2.0
+
+# ── Utilities ─────────────────────────────────────────────────
+colorama>=0.4.6                     # colored console output on Windows

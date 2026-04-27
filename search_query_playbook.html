@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lead Gen Search Query Playbook — NFlow / BrewNBrand</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&family=Fraunces:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #0d0e11;
+    --bg2:       #13151a;
+    --bg3:       #1c1f27;
+    --border:    #262a35;
+    --border2:   #323848;
+    --gold:      #e8b84b;
+    --gold2:     #f5d080;
+    --gold-dim:  #7a5f22;
+    --text:      #d4d8e8;
+    --text2:     #8890a8;
+    --text3:     #555d72;
+    --green:     #4ade80;
+    --blue:      #60a5fa;
+    --red:       #f87171;
+    --purple:    #c084fc;
+    --teal:      #2dd4bf;
+    --orange:    #fb923c;
+    --radius:    8px;
+    --radius2:   14px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .logo span { color: var(--text2); font-weight: 400; }
+
+  .header-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 64px 40px 48px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, #15181f 0%, var(--bg) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -100px;
+    width: 500px; height: 400px;
+    background: radial-gradient(ellipse, rgba(232,184,75,0.06) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(28px, 4vw, 48px);
+    line-height: 1.1;
+    color: #fff;
+    margin-bottom: 16px;
+    max-width: 700px;
+  }
+
+  .hero h1 em {
+    color: var(--gold);
+    font-style: normal;
+  }
+
+  .hero-sub {
+    font-family: 'Fraunces', serif;
+    font-size: 16px;
+    color: var(--text2);
+    max-width: 620px;
+    line-height: 1.7;
+    margin-bottom: 32px;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 28px;
+    color: var(--gold);
+  }
+
+  .stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* ── HOW TO USE ── */
+  .how-to-use {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 32px 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+  }
+
+  .use-card {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .use-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 32px;
+    color: var(--border2);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 36px;
+  }
+
+  .use-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .use-desc {
+    font-size: 13px;
+    color: var(--text3);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ── LAYOUT ── */
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px 80px;
+  }
+
+  /* ── SECTION TABS ── */
+  .section-nav {
+    display: flex;
+    gap: 4px;
+    padding: 32px 0 24px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 40px;
+    position: sticky;
+    top: 64px;
+    background: var(--bg);
+    z-index: 90;
+    padding-top: 20px;
+    padding-bottom: 16px;
+  }
+
+  .section-tab {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text2);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .section-tab:hover {
+    border-color: var(--border2);
+    color: var(--text);
+    background: var(--bg3);
+  }
+
+  .section-tab.active {
+    background: var(--gold);
+    color: #000;
+    border-color: var(--gold);
+  }
+
+  .section-content { display: none; }
+  .section-content.active { display: block; }
+
+  /* ── PLATFORM TABS (within section) ── */
+  .platform-tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 28px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    width: fit-content;
+    flex-wrap: wrap;
+  }
+
+  .ptab {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 8px 18px;
+    border: none;
+    background: transparent;
+    color: var(--text3);
+    cursor: pointer;
+    transition: all 0.15s;
+    border-right: 1px solid var(--border);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .ptab:last-child { border-right: none; }
+
+  .ptab:hover { background: var(--bg3); color: var(--text); }
+
+  .ptab.active {
+    background: var(--bg3);
+    color: var(--gold);
+  }
+
+  .ptab-content { display: none; }
+  .ptab-content.active { display: block; }
+
+  /* ── SECTION HEADING ── */
+  .section-heading {
+    margin-bottom: 32px;
+  }
+
+  .section-heading h2 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 26px;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+
+  .section-heading p {
+    font-size: 14px;
+    color: var(--text2);
+    max-width: 680px;
+  }
+
+  /* ── SUBSECTION ── */
+  .subsection {
+    margin-bottom: 48px;
+  }
+
+  .subsection-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .subsection-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .subsection-title .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .subsection-desc {
+    font-size: 12px;
+    color: var(--text3);
+    font-family: 'JetBrains Mono', monospace;
+    max-width: 500px;
+  }
+
+  /* ── QUERY BLOCK ── */
+  .query-block {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius2);
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+
+  .query-block-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    background: var(--bg3);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .query-block-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text2);
+    letter-spacing: 0.06em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .qtype-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .badge-google   { background: rgba(66,133,244,0.15); color: #60a5fa; border: 1px solid rgba(66,133,244,0.25); }
+  .badge-maps     { background: rgba(52,211,153,0.12); color: #34d399; border: 1px solid rgba(52,211,153,0.2); }
+  .badge-bing     { background: rgba(0,174,239,0.12);  color: #38bdf8; border: 1px solid rgba(0,174,239,0.2); }
+  .badge-ddg      { background: rgba(222,88,37,0.12);  color: #fb923c; border: 1px solid rgba(222,88,37,0.2); }
+  .badge-linkedin { background: rgba(10,102,194,0.15); color: #818cf8; border: 1px solid rgba(10,102,194,0.25); }
+  .badge-manual   { background: rgba(192,132,252,0.12);color: #c084fc; border: 1px solid rgba(192,132,252,0.2); }
+  .badge-operator { background: rgba(232,184,75,0.12); color: var(--gold); border: 1px solid rgba(232,184,75,0.2); }
+
+  .copy-btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    padding: 5px 12px;
+    border-radius: 5px;
+    border: 1px solid var(--border2);
+    background: transparent;
+    color: var(--text3);
+    cursor: pointer;
+    transition: all 0.15s;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .copy-btn:hover {
+    border-color: var(--gold-dim);
+    color: var(--gold);
+    background: rgba(232,184,75,0.06);
+  }
+
+  .copy-btn.copied {
+    color: var(--green);
+    border-color: rgba(74,222,128,0.4);
+    background: rgba(74,222,128,0.06);
+  }
+
+  .query-list {
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .query-item {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    color: var(--text);
+    padding: 8px 14px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid transparent;
+    border-radius: 6px;
+    line-height: 1.5;
+    transition: all 0.12s;
+    cursor: default;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .query-item:hover {
+    background: rgba(232,184,75,0.04);
+    border-color: rgba(232,184,75,0.12);
+    color: var(--gold2);
+  }
+
+  .query-item .q-arrow {
+    color: var(--text3);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .python-block {
+    padding: 16px 20px;
+    background: rgba(0,0,0,0.3);
+    border-top: 1px solid var(--border);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: var(--text2);
+    overflow-x: auto;
+    white-space: pre;
+    line-height: 1.7;
+  }
+
+  .python-block .kw   { color: var(--purple); }
+  .python-block .var  { color: var(--blue); }
+  .python-block .str  { color: var(--green); }
+  .python-block .cmt  { color: var(--text3); }
+
+  /* ── TIPS BOX ── */
+  .tips-box {
+    background: rgba(232,184,75,0.05);
+    border: 1px solid rgba(232,184,75,0.2);
+    border-left: 3px solid var(--gold);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 24px;
+  }
+
+  .tips-box-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 10px;
+  }
+
+  .tips-box ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .tips-box li {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text2);
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .tips-box li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--gold-dim);
+  }
+
+  /* ── GEO TABLE ── */
+  .geo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .geo-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius2);
+    overflow: hidden;
+  }
+
+  .geo-card-header {
+    padding: 12px 16px;
+    background: var(--bg3);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .geo-flag {
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  .geo-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--text);
+  }
+
+  .geo-terms {
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .geo-term {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text2);
+    padding: 3px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+  }
+
+  /* ── OPERATOR REFERENCE ── */
+  .operator-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .op-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+  }
+
+  .op-syntax {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .op-desc {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text3);
+    margin-bottom: 8px;
+  }
+
+  .op-example {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--blue);
+    background: rgba(96,165,250,0.06);
+    padding: 5px 8px;
+    border-radius: 4px;
+    border: 1px solid rgba(96,165,250,0.12);
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 40px 0;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+  /* ── INTENT TAG ── */
+  .intent {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 2px 6px;
+    border-radius: 3px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+  .intent-high   { background: rgba(74,222,128,0.1);  color: #4ade80; }
+  .intent-medium { background: rgba(251,191,36,0.1);  color: #fbbf24; }
+  .intent-low    { background: rgba(156,163,175,0.1); color: #9ca3af; }
+
+  /* ── PLATFORM INTRO ── */
+  .platform-intro {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius2);
+    padding: 20px 24px;
+    margin-bottom: 28px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .platform-icon {
+    font-size: 28px;
+    flex-shrink: 0;
+    line-height: 1;
+    margin-top: 2px;
+  }
+
+  .platform-intro-text h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .platform-intro-text p {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: var(--text3);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 768px) {
+    .site-header, .hero, .container, .how-to-use { padding-left: 20px; padding-right: 20px; }
+    .hero-stats { gap: 24px; }
+    .section-nav { top: 56px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="logo">NFlow / BrewNBrand <span>— Query Playbook</span></div>
+  <div class="header-meta">v2.0 · Ecommerce ICP · US · UAE · Middle East</div>
+</header>
+
+<section class="hero">
+  <div class="hero-eyebrow">Lead Gen Infrastructure · Search Query Master Reference</div>
+  <h1>The Complete <em>Search Query</em><br>Playbook for Ecommerce Outreach</h1>
+  <p class="hero-sub">Every query type, operator combination, geography modifier, and platform strategy for scraping high-quality ecommerce leads across Google, Bing, DuckDuckGo, Google Maps, and manual discovery channels. Copy-paste ready for config.py.</p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">400+</span><span class="stat-label">Total Queries</span></div>
+    <div class="stat"><span class="stat-num">6</span><span class="stat-label">ICP Categories</span></div>
+    <div class="stat"><span class="stat-num">5</span><span class="stat-label">Geographies</span></div>
+    <div class="stat"><span class="stat-num">4</span><span class="stat-label">Platforms</span></div>
+  </div>
+</section>
+
+<section class="how-to-use">
+  <div class="use-card">
+    <div class="use-num">01</div>
+    <div>
+      <div class="use-title">Pick your ICP tab</div>
+      <div class="use-desc">Fashion / Beauty / Luxury / General / Home / Health. Each has its own query stack.</div>
+    </div>
+  </div>
+  <div class="use-card">
+    <div class="use-num">02</div>
+    <div>
+      <div class="use-title">Select a platform</div>
+      <div class="use-desc">Google, Bing/DDG (safe for scraper), Maps, or Manual channels.</div>
+    </div>
+  </div>
+  <div class="use-card">
+    <div class="use-num">03</div>
+    <div>
+      <div class="use-title">Copy Python array</div>
+      <div class="use-desc">Each block has a copy button. Paste into SEARCH_QUERIES in config.py.</div>
+    </div>
+  </div>
+  <div class="use-card">
+    <div class="use-num">04</div>
+    <div>
+      <div class="use-title">Note: Bing/DDG for scraper</div>
+      <div class="use-desc">Google queries are for manual research. Bing/DDG go into the automated system.</div>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+
+  <!-- ══════════════════════════════════════════════ SECTION TABS -->
+  <nav class="section-nav">
+    <button class="section-tab active" onclick="showSection('fashion')">👗 Fashion</button>
+    <button class="section-tab" onclick="showSection('beauty')">💄 Beauty</button>
+    <button class="section-tab" onclick="showSection('luxury')">💎 Luxury</button>
+    <button class="section-tab" onclick="showSection('general')">🛒 General Ecom</button>
+    <button class="section-tab" onclick="showSection('home')">🏠 Home & Living</button>
+    <button class="section-tab" onclick="showSection('health')">🌿 Health & Wellness</button>
+    <button class="section-tab" onclick="showSection('operators')">⚙️ Operators & Tips</button>
+    <button class="section-tab" onclick="showSection('maps')">📍 Google Maps</button>
+    <button class="section-tab" onclick="showSection('config')">📦 Full Config</button>
+  </nav>
+
+
+  <!-- ══════════════════════════════════════════════ FASHION -->
+  <div id="section-fashion" class="section-content active">
+    <div class="section-heading">
+      <h2>👗 Fashion & Apparel</h2>
+      <p>Ecommerce fashion brands are your highest-value ICP. They run Meta + TikTok ads heavily, have high repeat purchase rates, and their CAC challenges make them eager for agency help. Sub-niches: streetwear, women's fashion, men's formal, kidswear, modest fashion (UAE key), activewear.</p>
+    </div>
+
+    <!-- Platform tabs -->
+    <div class="platform-tabs">
+      <button class="ptab active" onclick="showPTab(this,'fashion','bing')">Bing / DDG</button>
+      <button class="ptab" onclick="showPTab(this,'fashion','google')">Google</button>
+      <button class="ptab" onclick="showPTab(this,'fashion','maps')">Maps</button>
+    </div>
+
+    <!-- BING/DDG FASHION -->
+    <div id="fashion-bing" class="ptab-content active">
+      <div class="tips-box">
+        <div class="tips-box-title">🔧 Bing/DDG — Safe for automated scraper. Use these in config.py SEARCH_QUERIES</div>
+        <ul>
+          <li>Bing delivers clean results without CAPTCHA at normal scraping volumes (under 200 queries/day)</li>
+          <li>Keep queries 3–6 words — shorter = better Bing results</li>
+          <li>Geo modifiers increase precision significantly — always pair with a market</li>
+          <li>Platform modifiers (Shopify, WooCommerce) dramatically improve signal quality</li>
+        </ul>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-header">
+          <div class="subsection-title"><span class="dot" style="background:#60a5fa"></span> USA — Fashion Ecommerce</div>
+          <div class="subsection-desc">Direct store discovery queries · High intent</div>
+        </div>
+        <div class="query-block">
+          <div class="query-block-header">
+            <div class="query-block-label"><span class="qtype-badge badge-bing">BING/DDG</span> Women's Fashion — US Market <span class="intent intent-high">HIGH INTENT</span></div>
+            <button class="copy-btn" onclick="copyBlock(this)">Copy Array</button>
+          </div>
+          <div class="query-list">
+            <div class="query-item"><span class="q-arrow">›</span>women's clothing brand USA online store</div>
+            <div class="query-item"><span class="q-arrow">›</span>women's fashion boutique online USA</div>
+            <div class="query-item"><span class="q-arrow">›</span>women apparel brand ecommerce United States</div>
+            <div class="query-item"><span class="q-arrow">›</span>female fashion brand Shopify USA</div>
+            <div class="query-item"><span class="q-arrow">›</span>women's clothing startup online USA</div>
+            <div class="query-item"><span class="q-arrow">›</span>trendy women fashion shop US ecommerce</div>
+            <div class="query-item"><span class="q-arrow">›</span>boho women clothing brand USA</div>
+            <div class="query-item"><span class="q-arrow">›</span>minimalist women fashion brand online store</div>
+            <div class="query-item"><span class="q-arrow">›</span>women's DTC fashion brand United States</div>
+            <div class="query-item"><span class="q-arrow">›</span>contemporary women's apparel brand ecommerce</div>
+          </div>
+          <div class="python-block"><span class="cmt"># Women's Fashion — USA · Add to SEARCH_QUERIES in config.py</span>
+<span class="var">SEARCH_QUERIES</span> += [
+    <span class="str">"women's clothing brand USA online store"</span>,
+    <span class="str">"women's fashion boutique online USA"</span>,
+    <span class="str">"women apparel brand ecommerce United States"</span>,
+    <span class="str">"female fashion brand Shopify USA"</span>,
+    <span class="str">"women's clothing startup online USA"</span>,
+    <span class="str">"trendy women fashion shop US ecommerce"</span>,
+    <span class="str">"boho women clothing brand USA"</span>,
+    <span class="str">"minimalist women fashion brand online store"</span>,
+    <span class="str">"women's DTC fashion brand United States"</span>,
+    <span class="str">"contemporary women's apparel brand ecommerce"</span>,
+]</div>
+        </div>
+
+        <div class="query-block">
+          <div class="query-block-header">
+            <div class="query-block-label"><span class="qtype-badge badge-bing">BING/DDG</span> Streetwear + Men's Fashion — US</div>
+            <button class="copy-btn" onclick="copyBlock(this)">Copy Array</button>
+          </div>
+          <div class="query-list">
+            <div class="query-item"><span class="q-arrow">›</span>streetwear brand online store USA</div>
+            <div class="query-item"><span class="q-arrow">›</span>men's clothing brand ecommerce United States</div>
+            <div class="query-item"><span class="q-arrow">›</span>men's fashion brand Shopify store USA</div>
+            <div class="query-item"><span class="q-arrow">›</span>urban streetwear brand online shop</div>
+            <div class="query-item"><span class="q-arrow">›</span>independent menswear brand online USA</div>
+            <div class="query-item"><span class="q-arrow">›</span>men's workwear casual brand ecommerce</div>
+            <div class="query-item"><span class="q-arrow">›</span>men's DTC apparel brand shop now</div>
+            <div class="query-item"><span class="q-arrow">›</span>men's streetwear Shopify brand</div>
+            <div class="query-item"><span class="q-arrow">›</span>hype streetwear brand online store US</div>
+            <div class="query-item"><span class="q-arrow">›</span>affordable men's fashion brand online</div>
+          </div>
+          <div class="python-block"><span class="cmt"># Streetwear + Men's Fashion — USA</span>
+<span class="var">SEARCH_QUERIES</span> += [
+    <span class="str">"streetwear brand online store USA"</span>,
+    <span class="str">"men's clothing brand ecommerce United States"</span>,
+    <span class="str">"men's fashion brand Shopify store USA"</span>,
+    <span class="str">"urban streetwear brand online shop"</span>,
+    <span class="str">"independent menswear brand online USA"</span>,
+    <span class="str">"men's workwear casual brand ecommerce"</span>,
+    <span class="str">"men's DTC apparel brand shop now"</span>,
+    <span class="str">"men's streetwear Shopify brand"</span>,
+    <span class="str">"hype streetwear brand online store US"</span>,
+    <span class="str">"affordable men's fashion brand online"</span>,
+]</div>
+        </div>
+
+        <div class="query-block">
+          <div class="query-block-header">
+            <div class="query-block-label"><span class="qtype-badge badge-bing">BING/DDG</span> Activewear + Athleisure — US <span class="intent intent-high">HIGH INTENT</span></div>
+            <button class="copy-btn" onclick="copyBlock(this)">Copy Array</button>
+          </div>
+          <div class="query-list">
+            <div class="query-item"><span class="q-arrow">›</span>activewear brand online store USA</div>
+            <div class="query-item"><span class="q-arrow">›</span>athleisure clothing brand ecommerce</div>
+            <div class="query-item"><span class="q-arrow">›</span>women's activewear DTC brand USA</div>
+            <div class="query-item"><span class="q-arrow">›</span>yoga wear brand online shop US</div>
+            <div class="query-item"><span class="q-arrow">›</span>performance wear clothing brand ecommerce</div>
+            <div class="query-item"><span class="q-arrow">›</span>sustainable activewear brand online</div>
+            <div class="query-item"><span class="q-arrow">›</span>leggings brand Shopify store USA</div>
+            <div class="query-item"><span class="q-arrow">›</span>gym wear brand ecommerce United States</div>
+            <div class="query-item"><span class="q-arrow">›</span>sports apparel brand online store small</div>
+          </div>
+          <div class="python-block"><span class="cmt"># Activewear — USA</span>
+<span class="var">SEARCH_QUERIES</span> += [
+    <span class="str">"activewear brand online store USA"</span>,
+    <span class="str">"athleisure clothing brand ecommerce"</span>,
+    <span class="str">"women's activewear DTC brand USA"</span>,
+    <span class="str">"yoga wear brand online shop US"</span>,
+    <span class="str">"performance wear clothing brand ecommerce"</span>,
+    <span class="str">"sustainable activewear brand online"</span>,
+    <span class="str">"leggings brand Shopify store USA"</span>,
+    <span class="str">"gym wear brand ecommerce United States"</span>,
+    <span class="str">"sports apparel brand online store small"</span>,
+]</div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-header">
+          <div class="subsection-title"><span class="dot" style="background:#f59e0b"></span> UAE / Dubai — Fashion Ecommerce</div>
+          <div class="subsection-desc">UAE fashion market = high AOV, heavy Meta + Instagram ad spenders</div>
+        </div>
+        <div class="query-block">
+          <div class="query-block-header">
+            <div class="query-block-label"><span class="qtype-badge badge-bing">BING/DDG</span> UAE Women's + Modest Fashion <span class="intent intent-high">HIGH INTENT</span></div>
+            <button class="copy-btn" onclick="copyBlock(this)">Copy Array</button>
+          </div>
+          <div class="query-list">
+            <div class="query-item"><span class="q-arrow">›</span>women's fashion brand online UAE</div>
+            <div class="query-item"><span class="q-arrow">›</span>modest fashion brand UAE online store</div>
+            <div class="query-item"><span class="q-arrow">›</span>abaya brand online store UAE</div>
+            <div class="query-item"><span class="q-arrow">›</span>Dubai fashion brand ecommerce</div>
+            <div class="query-item"><span class="q-arrow">›</span>hijab fashion brand online UAE</div>
+            <div class="query-item"><span class="q-arrow">›</span>women clothing store online Dubai</div>
+            <div class="query-item"><span class="q-arrow">›</span>UAE fashion brand Shopify store</div>
+            <div class="query-item"><span class="q-arrow">›</span>ladies fashion boutique online UAE</div>
+            <div class="query-item"><span class="q-arrow">›</span>modest wear brand online UAE</div>
+            <div class="query-item"><span class="q-arrow">›</span>traditional wear modern fashion brand UAE</div>
+            <div class="query-item"><span class="q-arrow">›</span>Dubai designer clothing online store</div>
+            <div class="query-item"><span class="q-arrow">›</span>UAE homegrown fashion brand ecommerce</div>
+          </div>
+          <div class="python-block"><span class="cmt"># UAE Fashion — Women's & Modest</span>
+<span class="var">SEARCH_QUERIES</span> += [
+    <span class="str">"women's fashion brand online UAE"</span>,
+    <span class="str">"modest fashion brand UAE online store"</span>,
+    <span class="str">"abaya brand online store UAE"</span>,
+    <span class="str">"Dubai fashion brand ecommerce"</span>,
+    <span class="str">"hijab fashion brand online UAE"</span>,
+    <span class="str">"women clothing store online Dubai"</span>,
+    <span class="str">"UAE fashion brand Shopify store"</span>,
+    <span class="str">"ladies fashion boutique online UAE"</span>,
+    <span class="str">"modest wear brand online UAE"</span>,
+    <span class="str">"traditional wear modern fashion brand UAE"</span>,
+    <span class="str">"Dubai designer clothing online store"</span>,
+    <span class="str">"UAE homegrown fashion brand ecommerce"</span>,
+]</div>
+        </div>
+
+        <div class="query-block">
+          <div class="query-block-header">
+            <div class="query-block-label"><span class="qtype-badge badge-bing">BING/DDG</span> Saudi Arabia — Fashion</div>
+            <button class="copy-btn" onclick="copyBlock(this)">Copy Array</button>
+          </div>
+          <div class="query-list">
+            <div class="query-item"><span class="q-arrow">›</span>fashion brand online store Saudi Arabia</div>
+            <div class="query-item"><span class="q-arrow">›</span>women's clothing brand KSA ecommerce</div>
+            <div class="query-item"><span class="q-arrow">›</span>abaya fashion brand Saudi Arabia</div>
+            <div class="query-item"><span class="q-arrow">›</span>modest fashion ecommerce KSA</div>
+            <div class="query-item"><span class="q-arrow">›</span>Saudi fashion brand Shopify store</div>
+            <div class="query-item"><span class="q-arrow">›</span>Riyadh fashion brand online store</div>
+            <div class="query-item"><span class="q-arrow">›</span>Saudi DTC fashion brand</div>
+            <div class="query-item"><span class="q-arrow">›</span>luxury fashion brand Saudi Arabia online</div>
+          </div>
+          <div class="python-block"><span class="cmt"># Saudi Arabia Fashion</span>
+<span class="var">SEARCH_QUERIES</span> += [
+    <span class="str">"fashion brand online store Saudi Arabia"</span>,
+    <span class="str">"women's clothing brand KSA ecommerce"</span>,
+    <span class="str">"abaya fashion brand Saudi Arabia"</span>,
+    <span class="str">"modest fashion ecommerce KSA"</span>,
+    <span class="str">"Saudi fashion brand Shopify store"</span>,
+    <span class="str">"Riyadh fashion brand online store"</span>,
+    <span class="str">"Saudi DTC fashion brand"</span>,
+    <span class="str">"luxury fashion brand Saudi Arabia online"</span>,
+]</div>
+        </div>
+
+        <div class="query-block">
+          <div class="query-block-header">
+            <div class="query-block-label"><span class="qtype-badge badge-bing">BING/DDG</span> Kuwait / Qatar / Bahrain</div>
+            <button class="copy-btn" onclick="copyBlock(this)">Copy Array</button>
+          </div>
+          <div class="query-list">
+            <div class="query-item"><span class="q-arrow">›</span>fashion brand online store Kuwait</div>
+            <div class="query-item"><span class="q-arrow">›</span>fashion ecommerce brand Qatar</div>
+            <div class="query-item"><span class="q-arrow">›</span>women's clothing online store Bahrain</div>
+            <div class="query-item"><span class="q-arrow">›</span>Kuwait fashion brand Shopify</div>
+            <div class="query-item"><span class="q-arrow">›</span>Gulf fashion brand online ecommerce</div>
+            <div class="query-item"><span class="q-arrow">›</span>GCC fashion brand online store</div>
+          </div>
+          <div class="python-block"><span class="cmt"># Gulf States Fashion (Kuwait / Qatar / Bahrain)</span>
+<span class="var">SEARCH_QUERIES</span> += [
+    <span class="str">"fashion brand online store Kuwait"</span>,
+    <span class="str">"fashion ecommerce brand Qatar"</span>,
+    <span class="str">"women's clothing online store Bahrain"</span>,
+    <span class="str">"Kuwait fashion brand Shopify"</span>,
+    <span class="str">"Gulf fashion brand online ecommerce"</span>,
+    <span class="str">"GCC fashion brand online store"</span>,
+]</div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-header">
+          <div class="subsection-title"><span class="dot" style="background:#34d399"></span> Platform-Specific Fashion Queries</div>
+          <div class="subsection-desc">Target brands on specific platforms → confirms tech stack before outreach</div>
+        </div>
+        <div class="query-block">
+          <div class="query-block-header">
+            <div class="query-block-label"><span class="qtype-badge badge-bing">BING/DDG</span> Shopify Fashion Brands (any market)</div>
+            <button class="copy-btn" onclick="copyBlock(this)">Copy Array</button>
+          </div>
+          <div class="query-list">
+            <div class="query-item"><span class="q-arrow">›</span>Shopify women's fashion brand USA</div>
+            <div class="query-item"><span class="q-arrow">›</span>Shopify clothing brand UAE</div>
+            <div class="query-item"><span class="q-arrow">›</span>Shopify apparel store Middle East</div>
+            <div class="query-item"><span class="q-arrow">›</span>myshopify fashion store women</div>
+            <div class="query-item"><span class="q-arrow">›</span>Shopify fashion DTC brand online</div>
+            <div class="query-item"><span class="q-arrow">›</span>Shopify streetwear brand online store</div>
+            <div class="query-item"><span class="q-arrow">›</span>Shopify Plus fashion brand</div>
+            <div class="query-item"><span class="q-arrow">›</span>WooCommerce fashion brand online store</div>
+          </div>
+          <div class="python-block"><span class="cmt"># Platform-specific fashion</span>
+<span class="var">SEARCH_QUERIES</span> += [
+    <span class="str">"Shopify women's fashion brand USA"</span>,
+    <span class="str">"Shopify clothing brand UAE"</span>,
+    <span class="str">"Shopify apparel store Middle East"</span>,
+    <span class="str">"myshopify fashion store women"</span>,
+    <span class="str">"Shopify fashion DTC brand online"</span>,
+    <span class="str">"Shopify streetwear brand online store"</span>,
+    <span class="str">"Shopify Plus fashion brand"</span>,
+    <span class="str">"WooCommerce fashion brand online store"</span>,
+]</div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-header">
+          <div class="subsection-title"><span class="dot" style="background:#c084fc"></span> Intent Signal Queries — Hiring / Scaling</div>
+          <div class="subsection-desc">These target brands actively investing in growth → hot leads</div>
+        </div>
+        <div class="query-block">
+          <div class="query-block-header">
+            <div class="query-block-label"><span class="qtype-badge badge-bing">BING/DDG</span> Hiring / Growth Signals — Fashion <span class="intent intent-high">HOT LEADS</span></div>
+            <button class="copy-btn" onclick="copyBlock(this)">Copy Array</button>
+          </div>
+          <div class="query-list">
+            <div class="query-item"><span class="q-arrow">›</span>fashion brand hiring digital marketer USA</div>
+            <div class="query-item"><span class="q-arrow">›</span>women's clothing brand hiring social media manager</div>
+            <div class="query-item"><span class="q-arrow">›</span>fashion ecommerce brand looking for paid ads manager</div>
+            <div class="query-item"><span class="q-arrow">›</span>apparel brand hiring Meta ads specialist</div>
+            <div class="query-item"><span class="q-arrow">›</span>fashion brand seeking digital marketing agency</div>
+            <div class="query-item"><span class="q-arrow">›</span>clothing brand new collection launch 2024</div>
+            <div class="query-item"><span class="q-arrow">›</span>fashion startup raised funding 2024</div>
+            <div class="query-item"><span class="q-arrow">›</span>emerging fashion brand online USA</div>
+          </div>
+          <div class="python-block"><span class="cmt"># Intent signal queries — hiring + scaling</span>
+<span class="var">SEARCH_QUERIES</span> += [
+    <span class="str">"fashion brand hiring digital marketer USA"</span>,
+    <span class="str">"apparel brand hiring Meta ads specialist"</span>,
+    <span class="str">"clothing brand new collection launch 2024"</span>,
+    <span class="str">"fashion startup raised funding 2024"</span>,
+    <span class="str">"emerging fashion brand online USA"</span>,
+]</div>
+        </div>
+      </div>
+    </div><!-- end fashion-bing -->
+
+    <!-- GOOGLE FASHION -->
+    <div id="fashion-google" class="ptab-content">
+      <div class="platform-intro">
+        <div class="platform-icon">⚠️</div>
+        <div class="platform-intro-text">
+          <h3>Google queries — Manual research only, not for the automated scraper</h3>
+          <p>Use these manually in your browser for prospecting, competitor research, and finding seed domains. Do NOT add these to config.py SEARCH_QUERIES — Google will CAPTCHA you. These use advanced operators (site:, intitle:, inurl:) that Bing also supports partially.</p>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-header">
+          <div class="subsection-title"><span class="dot" style="background:#60a5fa"></span> Advanced Operator Queries — Fashion</div>
+        </div>
+        <div class="query-block">
+          <div class="query-block-header">
+            <div class="query-block-label"><span class="qtype-badge badge-google">GOOGLE MANUAL</span> Operator Combinations — Fashion Discovery</div>
+            <button class="copy-btn" onclick="copyBlock(this)">Copy List</button>
+          </div>
+          <div class="query-list">
+            <div class="query-item"><span class="q-arrow">›</span>site:myshopify.com "women's fashion" "free shipping"</div>
+            <div class="query-item"><span class="q-arrow">›</span>site:myshopify.com inurl:fashion UAE OR Dubai</div>
+            <div class="query-item"><span class="q-arrow">›</span>intitle:"women's clothing" intitle:"shop" -amazon -ebay -etsy</div>
+            <div class="query-item"><span class="q-arrow">›</span>inurl:shop "add to cart" "new arrivals" women fashion USA</div>
+            <div class="query-item"><span class="q-arrow">›</span>"powered by Shopify" "women's clothing" UAE</div>
+            <div class="query-item"><span class="q-arrow">›</span>inurl:collections "women" "clothing" site:myshopify.com</div>
+            <div class="query-item"><span class="q-arrow">›</span>"new arrivals" "free shipping" women fashion USA -amazon</div>
+            <div class="query-item"><span class="q-arrow">›</span>intitle:"fashion" "buy now" "checkout" UAE site:.ae</div>
+            <div class="query-item"><span class="q-arrow">›</span>"women's fashion" "contact us" email site:.com</div>
+            <div class="query-item"><span class="q-arrow">›</span>site:.ae "women's clothing" "add to cart" online store</div>
+            <div class="query-item"><span class="q-arrow">›</span>"shopify" "women's fashion" "UAE" "Dubai" -directory -blog</div>
+            <div class="query-item"><span class="q-arrow">›</span>inurl:shop "modest fashion" "abaya" UAE site:.com OR site:.ae</div>
+          </div>
+          <div class="python-block"><span class="cmt"># For Bing (operator support is partial but works for these):</span>
+<span class="var">SEARCH_QUERIES</span> += [
+    <span class="str">"women's clothing shop UAE free shipping"</span>,
+    <span class="str">"fashion brand UAE add to cart"</span>,
+    <span class="str">"modest fashion brand online UAE new arrivals"</span>,
+    <span class="str">"Shopify fashion brand UAE checkout"</span>,
+]</div>
+        </div>
+      </div>
+    </div><!-- end fashion-google -->
+
+    <!-- MAPS FASHION -->
+    <div id="fashion-maps" class="ptab-content">
+      <div class="platform-intro">
+        <div class="platform-icon">📍</div>
+        <div class="platform-intro-text">
+          <h3>Google Maps — Physical-to-digital crossover</h3>
+          <p>Fashion brands with physical stores almost always have an ecommerce presence. Maps gives you business name, phone, website, address. Cross-reference the website → scrape email separately. High signal: any brand with 50+ reviews has established customer base and is likely spending on ads.</p>
+        </div>
+      </div>
+      <div class="subsection">
+        <div class="query-block">
+          <div class="query-block-header">
+            <div class="query-block-label"><span class="qtype-badge badge-maps">GOOGLE MAPS</span> Fashion Retail — UAE Physical Stores</div>
+            <button class="copy-btn" onclick="copyBlock(this)">Copy List</button>
+          </div>
+          <div class="query-list">
+            <div class="query-item"><span class="q-arrow">›</span>women's fashion store Dubai</div>
+            <div class="query-item"><span class="q-arrow">›</span>clothing boutique Dubai Marina</div>
+            <div class="query-item"><span class="q-arrow">›</span>women's clothing brand Abu Dhabi</div>
+            <div class="query-item"><span class="q-arrow">›</span>modest fashion store Dubai</div>
+            <div class="query-item"><span class="q-arrow">›</span>abaya store Dubai Mall area</div>
+            <div class="query-item"><span class="q-arrow">›</span>fashion boutique Jumeirah Dubai</div>
+            <div class="query-item"><span class="q-arrow">›</span>designer clothing store Dubai</div>
+            <div class="query-item"><span class="q-arrow">›</span>streetwear clothing store Dubai</div>
+            <div class="query-item"><span class="q-arrow">›</span>women's clothing shop Sharjah</div>
+            <div class="query-item"><span class="q-arrow">›</span>fashion boutique Riyadh</div>
+            <div class="query-item"><span class="q-arrow">›</span>clothing brand store Doha Qatar</div>
+          </div>
+        </div>
+        <div class="query-block">
+          <div class="query-block-header">
+            <div class="query-block-label"><span class="qtype-badge badge-maps">GOOGLE MAPS</span> Fashion Retail — USA (NYC, LA, Miami)</div>
+            <button class="copy-btn" onclick="copyBlock(this)">Copy List</button>
+          </div>
+          <div class="query-list">
+            <div class="query-item"><span class="q-arrow">›</span>women's clothing boutique New York</div>
+            <div class="query-item"><span class="q-arrow">›</span>fashion boutique Los Angeles</div>
+            <div class="query-item"><span class="q-arrow">›</span>clothing brand store Miami</div>
+            <div class="query-item"><span class="q-arrow">›</span>streetwear shop New York City</div>
+            <div class="query-item"><span class="q-arrow">›</span>women's fashion boutique LA</div>
+            <div class="query-item"><span class="q-arrow">›</span>independent clothing store Brooklyn</div>
+            <div class="query-item"><span class="q-arrow">›</span>sustainable fashion boutique USA</div>
+            <div class="query-item"><span class="q-arrow">›</span>designer clothing store Chicago</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div><!-- end section-fashion -->
+
+
+  <!-- ══════════════════════════════════════════════ BEAUTY -->
+  <div id="section-beauty" class="section-content">
+    <div class="section-heading">
+      <h2>💄 Beauty & Skincare</h2>
+      <p>Beauty brands have some of the highest Meta ad spend of any DTC vertical. UAE market is particularly lucrative — premium skincare, halal cosmetics, and Korean beauty all index strongly. Klaviyo adoption is near-universal, meaning email marketing upsells are easy.</p>
+    </div>
+
+    <div class="platform-tabs">
+      <button class="ptab active" onclick="showPTab(this,'beauty','bing')">Bing / DDG</button>
+      <button class="ptab" onclick="showPTab(this,'beauty','google')">Google Operators</button>
+      <button class="ptab" onclick="showPTab(this,'beauty','maps')">Maps</button>
+    </div>
+
+    <div id="beauty-bing" class="ptab-content active">
+      <div class="subsection">
+        <div class="query-block">
+          <div class="query-block-header">
+            <div class="query-block-label"><span class="qtype-badge badge-bing">BING/DDG</span> Skincare Brands — US Market <span class="intent intent-high">HIGH INTENT</span></div>
+            <button class="copy-btn" onclick="copyBlock(this)">Copy Array</button>
+          </div>
+          <div class="query-list">
+            <div class="query-item"><span class="q-arrow">›</span>skincare brand online store USA</div>
+            <div class="query-item"><span class="q-arrow">›</span>natural skincare brand ecommerce US</div>
+            <div class="query-item"><span class="q-arrow">›</span>DTC skincare brand Shopify USA</div>
+            <div class="query-item"><span class="q-arrow">›</span>clean beauty brand online store</div>
+            <div class="query-item"><span class="q-arrow">›</span>organic skincare brand US ecommerce</div>
+            <div class="query-item"><span class="q-arrow">›</span>indie skincare brand online USA</div>
+            <div class="query-item"><span class="q-arrow">›</span>serum brand online store USA</div>
+            <div class="query-item"><span class="q-arrow">›</span>anti-aging skincare brand ecommerce</div>
+            <div class="query-item"><span class="q-arrow">›</span>vegan skincare brand online USA</div>
+            <div class="query-item"><span class="q-arrow">›</span>botanical skincare brand Shopify store</div>
+            <div class="query-item"><span class="q-arrow">›</span>acne skincare brand online store US</div>
+            <div class="query-item"><span class="q-arrow">›</span>Korean skincare brand online USA</div>
+          </div>
+          <div class="python-block"><span class="cmt"># Skincare — USA</span>
+<span class="var">SEARCH_QUERIES</span> += [
+    <span class="str">"skincare brand online store USA"</span>,
+    <span class="str">"natural skincare brand ecommerce US"</span>,
+    <span class="str">"DTC skincare brand Shopify USA"</span>,
+    <span class="str">"clean beauty brand online store"</span>,
+    <span class="str">"organic skincare brand US ecommerce"</span>,
+    <span class="str">"indie skincare brand online USA"</span>,
+    <span class="str">"serum brand online store USA"</span>,
+    <span class="str">"anti-aging skincare brand ecommerce"</span>,
+    <span class="str">"vegan skincare brand online USA"</span>,
+    <span class="str">"botanical skincare brand Shopify store"</span>,
+    <span class="str">"acne skincare brand online store US"</span>,
+    <span class="str">"Korean skincare brand online USA"</span>,
+]</div>
+        </div>
+
+        <div class="query-block">
+          <div class="query-block-header">
+            <div class="query-block-label"><span class="qtype-badge badge-bing">BING/DDG</span> Beauty — UAE + Middle East <span class="intent intent-high">HIGH INTENT</span></div>
+            <button class="copy-btn" onclick="copyBlock(this)">Copy Array</button>
+          </div>
+          <div class="query-list">
+            <div class="query-item"><span class="q-arrow">›</span>beauty brand online store UAE</div>
+            <div class="query-item"><span class="q-arrow">›</span>skincare brand ecommerce Dubai</div>
+            <div class="query-item"><span class="q-arrow">›</span>halal cosmetics brand online UAE</div>
+            <div class="query-item"><span class="q-arrow">›</span>natural beauty brand UAE Shopify</div>
+            <div class="query-item"><span class="q-arrow">›</span>luxury skincare brand Dubai online</div>
+            <div class="query-item"><span class="q-arrow">›</span>Middle East beauty brand ecommerce</div>
+            <div class="query-item"><span class="q-arrow">›</span>Arabic skincare brand online store</div>
+            <div class="query-item"><span class="q-arrow">›</span>halal beauty brand ecommerce Saudi Arabia</div>
+            <div class="query-item"><span class="q-arrow">›</span>oud perfume brand online store UAE</div>
+            <div class="query-item"><span class="q-arrow">›</span>hair care brand online UAE</div>
+          </div>
+          <div class="python-block"><span class="cmt"># Beauty — UAE + Middle East</span>
+<span class="var">SEARCH_QUERIES</span> += [
+    <span class="str">"beauty brand online store UAE"</span>,
+    <span class="str">"skincare brand ecommerce Dubai"</span>,
+    <span class="str">"halal cosmetics brand online UAE"</span>,
+    <span class="str">"natural beauty brand UAE Shopify"</span>,
+    <span class="str">"luxury skincare brand Dubai online"</span>,
+    <span class="str">"Middle East beauty brand ecommerce"</span>,
+    <span class="str">"Arabic skincare brand online store"</span>,
+    <span class="str">"halal beauty brand ecommerce Saudi Arabia"</span>,
+    <span class="str">"oud perfume brand online store UAE"</span>,
+    <span class="str">"hair care brand online UAE"</span>,
+]</div>
+        </div>
+
+        <div class="query-block">
+          <div class="query-block-header">
+            <div class="query-block-label"><span class="qtype-badge badge-bing">BING/DDG</span> Cosmetics + Makeup Brands</div>
+            <button class="copy-btn" onclick="copyBlock(this)">Copy Array</button>
+          </div>
+          <div class="query-list">
+            <div class="query-item"><span class="q-arrow">›</span>indie makeup brand online store USA</div>
+            <div class="query-item"><span class="q-arrow">›</span>cosmetics brand ecommerce DTC</div>
+            <div class="query-item"><span class="q-arrow">›</span>lipstick brand online store ecommerce</div>
+            <div class="query-item"><span class="q-arrow">›</span>foundation makeup brand Shopify</div>
+            <div class="query-item"><span class="q-arrow">›</span>eyeshadow palette brand online shop</div>
+            <div class="query-item"><span class="q-arrow">›</span>makeup brand cruelty-free online store</div>
+            <div class="query-item"><span class="q-arrow">›</span>cosmetics brand UAE online</div>
+            <div class="query-item"><span class="q-arrow">›</span>halal makeup brand online store</div>
+          </div>
+          <div class="python-block"><span class="cmt"># Cosmetics + Makeup</span>
+<span class="var">SEARCH_QUERIES</span> += [
+    <span class="str">"indie makeup brand online store USA"</span>,
+    <span class="str">"cosmetics brand ecommerce DTC"</span>,
+    <span class="str">"lipstick brand online store ecommerce"</span>,
+    <span class="str">"foundation makeup brand Shopify"</span>,
+    <span class="str">"eyeshadow palette brand online shop"</span>,
+    <span class="str">"makeup brand cruelty-free online store"</span>,
+    <span class="str">"cosmetics brand UAE online"</span>,
+    <span class="str">"halal makeup brand online store"</span>,
+]</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="beauty-google" class="ptab-content">
+      <div class="subsection">
+        <div class="query-block">
+          <div class="query-block-header">
+            <div class="query-block-label"><span class="qtype-badge badge-google">GOOGLE MANUAL</span> Advanced Operators — Beauty Discovery</div>
+            <button class="copy-btn" onclick="copyBlock(this)">Copy List</button>
+          </div>
+          <div class="query-list">
+            <div class="query-item"><span class="q-arrow">›</span>site:myshopify.com "skincare" "add to cart" "free shipping"</div>
+            <div class="query-item"><span class="q-arrow">›</span>intitle:"skincare" intitle:"shop" -amazon -sephora -ulta</div>
+            <div class="query-item"><span class="q-arrow">›</span>"powered by Shopify" "skincare" UAE OR Dubai</div>
+            <div class="query-item"><span class="q-arrow">›</span>site:.ae "beauty" "skincare" "add to cart" online store</div>
+            <div class="query-item"><span class="q-arrow">›</span>inurl:collections "serum" OR "moisturizer" site:myshopify.com</div>
+            <div class="query-item"><span class="q-arrow">›</span>"halal" "beauty" "skincare" online store UAE -directory</div>
+            <div class="query-item"><span class="q-arrow">›</span>intitle:"beauty brand" "buy now" "checkout" USA</div>
+            <div class="query-item"><span class="q-arrow">›</span>"natural skincare" "contact@" OR "hello@" online store</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="beauty-maps" class="ptab-content">
+      <div class="subsection">
+        <div class="query-block">
+          <div class="query-block-header">
+            <div class="query-block-label"><span class="qtype-badge badge-maps">GOOGLE MAPS</span> Beauty Retailers + Studios</div>
+            <button class="copy-btn" onclick="copyBlock(this)">Copy List</button>
+          </div>
+          <div class="query-list">
+            <div class="query-item"><span class="q-arrow">›</span>skincare store Dubai</div>
+            <div class="query-item"><span class="q-arrow">›</span>beauty brand store UAE</div>
+            <div class="query-item"><span class="q-arrow">›</span>cosmetics store Abu Dhabi</div>
+            <div class="query-item"><span class="q-arrow">›</span>natural beauty store New York</div>
+            <div class="query-item"><span class="q-arrow">›</span>organic skincare shop Los Angeles</div>
+            <div class="query-item"><span class="q-arrow">›</span>indie beauty brand store Miami</div>
+            <div class="query-item"><span class="q-arrow">›</span>halal beauty store Riyadh</div>
+            <div class="query-item"><span class="q-arrow">›</span>luxury skincare brand store Dubai Mall</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div><!-- end section-beauty -->
+
+
+  <!-- ══════════════════════════════════════════════ LUXURY -->
+  <div id="section-luxury" class="section-content">
+    <div class="section-heading">
+      <h2>💎 Luxury & Premium</h2>
+      <p>Luxury ecommerce brands have the highest AOV and the biggest potential retainer sizes for your agency. They run heavy brand awareness campaigns, influencer activations, and are often underserved on performance marketing. UAE and KSA are among the world's largest luxury markets per capita.</p>
+    </div>
+
+    <div class="platform-tabs">
+      <button class="ptab active" onclick="showPTab(this,'luxury','bing')">Bing / DDG</button>
+      <button class="ptab" onclick="showPTab(this,'luxury','google')">Google Operators</button>
+    </div>
+
+    <div id="luxury-bing" class="ptab-content active">
+      <div class="subsection">
+        <div class="query-block">
+          <div class="query-block-header">
+            <div class="query-block-label"><span class="qtype-badge badge-bing">BING/DDG</span> Luxury Fashion + Accessories</div>
+            <button class="copy-btn" onclick="copyBlock(this)">Copy Array</button>
+          </div>
+          <div class="query-list">
+            <div class="query-item"><span class="q-arrow">›</span>luxury fashion brand online store</div>
+            <div class="query-item"><span class="q-arrow">›</span>premium clothing brand ecommerce USA</div>
+            <div class="query-item"><span class="q-arrow">›</span>designer brand online store UAE</div>
+            <div class="query-item"><span class="q-arrow">›</span>luxury accessories brand ecommerce</div>
+            <div class="query-item"><span class="q-arrow">›</span>bespoke fashion brand online store</div>
+            <div class="query-item"><span class="q-arrow">›</span>exclusive clothing brand Shopify USA</div>
+            <div class="query-item"><span class="q-arrow">›</span>premium handbag brand online store</div>
+            <div class="query-item"><span class="q-arrow">›</span>luxury jewelry brand ecommerce</div>
+            <div class="query-item"><span class="q-arrow">›</span>high end fashion brand online store UAE</div>
+            <div class="query-item"><span class="q-arrow">›</span>artisan luxury brand ecommerce</div>
+            <div class="query-item"><span class="q-arrow">›</span>premium Dubai brand online store</div>
+            <div class="query-item"><span class="q-arrow">›</span>luxury watch brand ecommerce</div>
+          </div>
+          <div class="python-block"><span class="cmt"># Luxury Fashion + Accessories</span>
+<span class="var">SEARCH_QUERIES</span> += [
+    <span class="str">"luxury fashion brand online store"</span>,
+    <span class="str">"premium clothing brand ecommerce USA"</span>,
+    <span class="str">"designer brand online store UAE"</span>,
+    <span class="str">"luxury accessories brand ecommerce"</span>,
+    <span class="str">"bespoke fashion brand online store"</span>,
+    <span class="str">"exclusive clothing brand Shopify USA"</span>,
+    <span class="str">"premium handbag brand online store"</span>,
+    <span class="str">"luxury jewelry brand ecommerce"</span>,
+    <span class="str">"high end fashion brand online store UAE"</span>,
+    <span class="str">"artisan luxury brand ecommerce"</span>,
+    <span class="str">"premium Dubai brand online store"</span>,
+    <span class="str">"luxury watch brand ecommerce"</span>,
+]</div>
+        </div>
+
+        <div class="query-block">
+          <div class="query-block-header">
+            <div class="query-block-label"><span class="qtype-badge badge-bing">BING/DDG</span> Luxury Home + Gifting</div>
+            <button class="copy-btn" onclick="copyBlock(this)">Copy Array</button>
+          </div>
+          <div class="query-list">
+            <div class="query-item"><span class="q-arrow">›</span>luxury gift brand online store</div>
+            <div class="query-item"><span class="q-arrow">›</span>premium gifting brand ecommerce UAE</div>
+            <div class="query-item"><span class="q-arrow">›</span>luxury home decor brand online</div>
+            <div class="query-item"><span class="q-arrow">›</span>premium candle brand ecommerce USA</div>
+            <div class="query-item"><span class="q-arrow">›</span>artisan chocolate brand online store</div>
+            <div class="query-item"><span class="q-arrow">›</span>luxury gifting brand Shopify</div>
+            <div class="query-item"><span class="q-arrow">›</span>premium stationery brand online store</div>
+            <div class="query-item"><span class="q-arrow">›</span>luxury food brand ecommerce</div>
+          </div>
+          <div class="python-block"><span class="cmt"># Luxury Home + Gifting</span>
+<span class="var">SEARCH_QUERIES</span> += [
+    <span class="str">"luxury gift brand online store"</span>,
+    <span class="str">"premium gifting brand ecommerce UAE"</span>,
+    <span class="str">"luxury home decor brand online"</span>,
+    <span class="str">"premium candle brand ecommerce USA"</span>,
+    <span class="str">"artisan chocolate brand online store"</span>,
+    <span class="str">"luxury gifting brand Shopify"</span>,
+    <span class="str">"premium stationery brand online store"</span>,
+    <span class="str">"luxury food brand ecommerce"</span>,
+]</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="luxury-google" class="ptab-content">
+      <div class="subsection">
+        <div class="query-block">
+          <div class="query-block-header">
+            <div class="query-block-label"><span class="qtype-badge badge-google">GOOGLE MANUAL</span> Advanced Operators — Luxury Discovery</div>
+            <button class="copy-btn" onclick="copyBlock(this)">Copy List</button>
+          </div>
+          <div class="query-list">
+            <div class="query-item"><span class="q-arrow">›</span>site:.ae "luxury" "exclusive" "shop" -noon -namshi</div>
+            <div class="query-item"><span class="q-arrow">›</span>intitle:"luxury" intitle:"collection" "buy now" UAE</div>
+            <div class="query-item"><span class="q-arrow">›</span>"bespoke" "handcrafted" "luxury" online store -amazon -etsy</div>
+            <div class="query-item"><span class="q-arrow">›</span>site:myshopify.com "luxury" "premium" "free shipping" UAE</div>
+            <div class="query-item"><span class="q-arrow">›</span>intitle:"premium" "add to bag" "exclusive collection"</div>
+            <div class="query-item"><span class="q-arrow">›</span>"limited edition" "luxury" ecommerce brand contact</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div><!-- end section-luxury -->
+
+
+  <!-- ══════════════════════════════════════════════ GENERAL ECOM -->
+  <div id="section-general" class="section-content">
+    <div class="section-heading">
+      <h2>🛒 General Ecommerce</h2>
+      <p>Broad ecommerce brands that don't fit a single vertical — electronics accessories, pet products, baby goods, outdoor gear, food & beverage. These often have healthy ad budgets and are actively scaling.</p>
+    </div>
+
+    <div class="platform-tabs">
+      <button class="ptab active" onclick="showPTab(this,'general','bing')">Bing / DDG</button>
+      <button class="ptab" onclick="showPTab(this,'general','google')">Google Operators</button>
+    </div>
+
+    <div id="general-bing" class="ptab-content active">
+      <div class="subsection">
+        <div class="query-block">
+          <div class="query-block-header">
+            <div class="query-block-label"><span class="qtype-badge badge-bing">BING/DDG</span> General DTC Ecommerce — USA</div>
+            <button class="copy-btn" onclick="copyBlock(this)">Copy Array</button>
+          </div>
+          <div class="query-list">
+            <div class="query-item"><span class="q-arrow">›</span>DTC brand online store USA</div>
+            <div class="query-item"><span class="q-arrow">›</span>direct to consumer brand ecommerce</div>
+            <div class="query-item"><span class="q-arrow">›</span>online store Shopify brand USA</div>
+            <div class="query-item"><span class="q-arrow">›</span>small ecommerce brand USA Shopify</div>
+            <div class="query-item"><span class="q-arrow">›</span>growing ecommerce brand USA online</div>
+            <div class="query-item"><span class="q-arrow">›</span>independent brand online store USA</div>
+            <div class="query-item"><span class="q-arrow">›</span>product brand ecommerce United States</div>
+            <div class="query-item"><span class="q-arrow">›</span>Shopify brand USA free shipping</div>
+          </div>
+          <div class="python-block"><span class="cmt"># General Ecom — USA</span>
+<span class="var">SEARCH_QUERIES</span> += [
+    <span class="str">"DTC brand online store USA"</span>,
+    <span class="str">"direct to consumer brand ecommerce"</span>,
+    <span class="str">"online store Shopify brand USA"</span>,
+    <span class="str">"small ecommerce brand USA Shopify"</span>,
+    <span class="str">"growing ecommerce brand USA online"</span>,
+    <span class="str">"independent brand online store USA"</span>,
+    <span class="str">"product brand ecommerce United States"</span>,
+    <span class="str">"Shopify brand USA free shipping"</span>,
+]</div>
+        </div>
+
+        <div class="query-block">
+          <div class="query-block-header">
+            <div class="query-block-label"><span class="qtype-badge badge-bing">BING/DDG</span> Food & Beverage Ecommerce</div>
+            <button class="copy-btn" onclick="copyBlock(this)">Copy Array</button>
+          </div>
+          <div class="query-list">
+            <div class="query-item"><span class="q-arrow">›</span>food brand online store USA</div>
+            <div class="query-item"><span class="q-arrow">›</span>specialty food brand ecommerce</div>
+            <div class="query-item"><span class="q-arrow">›</span>snack brand DTC online store</div>
+            <div class="query-item"><span class="q-arrow">›</span>coffee brand ecommerce Shopify</div>
+            <div class="query-item"><span class="q-arrow">›</span>tea brand online store USA</div>
+            <div class="query-item"><span class="q-arrow">›</span>hot sauce brand online store</div>
+            <div class="query-item"><span class="q-arrow">›</span>protein supplement brand ecommerce</div>
+            <div class="query-item"><span class="q-arrow">›</span>gourmet food brand online USA</div>
+          </div>
+          <div class="python-block"><span class="cmt"># Food & Beverage DTC</span>
+<span class="var">SEARCH_QUERIES</span> += [
+    <span class="str">"food brand online store USA"</span>,
+    <span class="str">"specialty food brand ecommerce"</span>,
+    <span class="str">"snack brand DTC online store"</span>,
+    <span class="str">"coffee brand ecommerce Shopify"</span>,
+    <span class="str">"tea brand online store USA"</span>,
+    <span class="str">"hot sauce brand online store"</span>,
+    <span class="str">"protein supplement brand ecommerce"</span>,
+    <span class="str">"gourmet food brand online USA"</span>,
+]</div>
+        </div>
+
+        <div class="query-block">
+          <div class="query-block-header">
+            <div class="query-block-label"><span class="qtype-badge badge-bing">BING/DDG</span> Pet, Baby, Kids Products</div>
+            <button class="copy-btn" onclick="copyBlock(this)">Copy Array</button>
+          </div>
+          <div class="query-list">
+            <div class="query-item"><span class="q-arrow">›</span>pet products brand online store USA</div>
+            <div class="query-item"><span class="q-arrow">›</span>dog accessories brand ecommerce</div>
+            <div class="query-item"><span class="q-arrow">›</span>baby clothing brand online USA</div>
+            <div class="query-item"><span class="q-arrow">›</span>kids toys brand ecommerce USA</div>
+            <div class="query-item"><span class="q-arrow">›</span>cat accessories brand Shopify</div>
+            <div class="query-item"><span class="q-arrow">›</span>baby products brand DTC online</div>
+            <div class="query-item"><span class="q-arrow">›</span>organic baby brand ecommerce</div>
+          </div>
+          <div class="python-block"><span class="cmt"># Pet / Baby / Kids</span>
+<span class="var">SEARCH_QUERIES</span> += [
+    <span class="str">"pet products brand online store USA"</span>,
+    <span class="str">"dog accessories brand ecommerce"</span>,
+    <span class="str">"baby clothing brand online USA"</span>,
+    <span class="str">"kids toys brand ecommerce USA"</span>,
+    <span class="str">"cat accessories brand Shopify"</span>,
+    <span class="str">"baby products brand DTC online"</span>,
+    <span class="str">"organic baby brand ecommerce"</span>,
+]</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="general-google" class="ptab-content">
+      <div class="subsection">
+        <div class="query-block">
+          <div class="query-block-header">
+            <div class="query-block-label"><span class="qtype-badge badge-google">GOOGLE MANUAL</span> General Ecom — Operator Queries</div>
+            <button class="copy-btn" onclick="copyBlock(this)">Copy List</button>
+          </div>
+          <div class="query-list">
+            <div class="query-item"><span class="q-arrow">›</span>"powered by Shopify" "free shipping" "add to cart" USA -amazon</div>
+            <div class="query-item"><span class="q-arrow">›</span>site:myshopify.com "buy now" "new arrivals" 2024</div>
+            <div class="query-item"><span class="q-arrow">›</span>intitle:"shop" "checkout" "free returns" -amazon -walmart</div>
+            <div class="query-item"><span class="q-arrow">›</span>"DTC" "brand" ecommerce "email us" site:.com</div>
+            <div class="query-item"><span class="q-arrow">›</span>"built with Shopify" "small business" brand store</div>
+            <div class="query-item"><span class="q-arrow">›</span>inurl:/collections ecommerce brand "add to cart" USA</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div><!-- end general -->
+
+
+  <!-- ══════════════════════════════════════════════ HOME & LIVING -->
+  <div id="section-home" class="section-content">
+    <div class="section-heading">
+      <h2>🏠 Home & Living</h2>
+      <p>Home decor, furniture, kitchenware, and lifestyle brands. High AOV, strong seasonal ad spend (holidays, Ramadan in ME), and a growing DTC segment moving away from retail. UAE's real estate boom = massive demand for home brands.</p>
+    </div>
+
+    <div class="platform-tabs">
+      <button class="ptab active" onclick="showPTab(this,'home','bing')">Bing / DDG</button>
+    </div>
+
+    <div id="home-bing" class="ptab-content active">
+      <div class="subsection">
+        <div class="query-block">
+          <div class="query-block-header">
+            <div class="query-block-label"><span class="qtype-badge badge-bing">BING/DDG</span> Home Decor + Furniture — US & UAE</div>
+            <button class="copy-btn" onclick="copyBlock(this)">Copy Array</button>
+          </div>
+          <div class="query-list">
+            <div class="query-item"><span class="q-arrow">›</span>home decor brand online store USA</div>
+            <div class="query-item"><span class="q-arrow">›</span>interior decor brand ecommerce</div>
+            <div class="query-item"><span class="q-arrow">›</span>furniture brand online store USA</div>
+            <div class="query-item"><span class="q-arrow">›</span>home goods brand Shopify USA</div>
+            <div class="query-item"><span class="q-arrow">›</span>luxury home decor brand UAE</div>
+            <div class="query-item"><span class="q-arrow">›</span>home accessories brand online Dubai</div>
+            <div class="query-item"><span class="q-arrow">›</span>sustainable home brand ecommerce</div>
+            <div class="query-item"><span class="q-arrow">›</span>minimalist home decor brand online</div>
+            <div class="query-item"><span class="q-arrow">›</span>candle brand ecommerce USA Shopify</div>
+            <div class="query-item"><span class="q-arrow">›</span>artisan home goods brand online store</div>
+            <div class="query-item"><span class="q-arrow">›</span>kitchen accessories brand ecommerce</div>
+            <div class="query-item"><span class="q-arrow">›</span>Ramadan gifting brand online UAE</div>
+          </div>
+          <div class="python-block"><span class="cmt"># Home & Living</span>
+<span class="var">SEARCH_QUERIES</span> += [
+    <span class="str">"home decor brand online store USA"</span>,
+    <span class="str">"interior decor brand ecommerce"</span>,
+    <span class="str">"furniture brand online store USA"</span>,
+    <span class="str">"home goods brand Shopify USA"</span>,
+    <span class="str">"luxury home decor brand UAE"</span>,
+    <span class="str">"home accessories brand online Dubai"</span>,
+    <span class="str">"sustainable home brand ecommerce"</span>,
+    <span class="str">"minimalist home decor brand online"</span>,
+    <span class="str">"candle brand ecommerce USA Shopify"</span>,
+    <span class="str">"artisan home goods brand online store"</span>,
+    <span class="str">"kitchen accessories brand ecommerce"</span>,
+    <span class="str">"Ramadan gifting brand online UAE"</span>,
+]</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════ HEALTH & WELLNESS -->
+  <div id="section-health" class="section-content">
+    <div class="section-heading">
+      <h2>🌿 Health & Wellness</h2>
+      <p>Supplements, functional foods, mental wellness, fitness gear, and clean living brands. This vertical has the highest Meta ad spend growth rate. UAE and KSA wellness markets are booming — premium supplements, organic products, and fitness brands all perform well.</p>
+    </div>
+
+    <div class="platform-tabs">
+      <button class="ptab active" onclick="showPTab(this,'health','bing')">Bing / DDG</button>
+    </div>
+
+    <div id="health-bing" class="ptab-content active">
+      <div class="subsection">
+        <div class="query-block">
+          <div class="query-block-header">
+            <div class="query-block-label"><span class="qtype-badge badge-bing">BING/DDG</span> Supplements + Nutrition</div>
+            <button class="copy-btn" onclick="copyBlock(this)">Copy Array</button>
+          </div>
+          <div class="query-list">
+            <div class="query-item"><span class="q-arrow">›</span>supplement brand online store USA</div>
+            <div class="query-item"><span class="q-arrow">›</span>protein powder brand ecommerce DTC</div>
+            <div class="query-item"><span class="q-arrow">›</span>wellness supplement brand Shopify</div>
+            <div class="query-item"><span class="q-arrow">›</span>vitamin brand online store USA</div>
+            <div class="query-item"><span class="q-arrow">›</span>collagen brand ecommerce</div>
+            <div class="query-item"><span class="q-arrow">›</span>nootropic brand online store</div>
+            <div class="query-item"><span class="q-arrow">›</span>herbal supplement brand USA ecommerce</div>
+            <div class="query-item"><span class="q-arrow">›</span>sports nutrition brand online store</div>
+            <div class="query-item"><span class="q-arrow">›</span>halal supplement brand UAE online</div>
+            <div class="query-item"><span class="q-arrow">›</span>wellness brand online store UAE</div>
+          </div>
+          <div class="python-block"><span class="cmt"># Supplements + Nutrition</span>
+<span class="var">SEARCH_QUERIES</span> += [
+    <span class="str">"supplement brand online store USA"</span>,
+    <span class="str">"protein powder brand ecommerce DTC"</span>,
+    <span class="str">"wellness supplement brand Shopify"</span>,
+    <span class="str">"vitamin brand online store USA"</span>,
+    <span class="str">"collagen brand ecommerce"</span>,
+    <span class="str">"nootropic brand online store"</span>,
+    <span class="str">"herbal supplement brand USA ecommerce"</span>,
+    <span class="str">"sports nutrition brand online store"</span>,
+    <span class="str">"halal supplement brand UAE online"</span>,
+    <span class="str">"wellness brand online store UAE"</span>,
+]</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════ OPERATORS -->
+  <div id="section-operators" class="section-content">
+    <div class="section-heading">
+      <h2>⚙️ Search Operators & Advanced Techniques</h2>
+      <p>Master reference for search operators. Use these manually in Google/Bing for research and to build custom queries for your specific niches.</p>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-header">
+        <div class="subsection-title"><span class="dot" style="background:#60a5fa"></span> Core Operators</div>
+      </div>
+      <div class="operator-grid">
+        <div class="op-card">
+          <div class="op-syntax">site:domain.com</div>
+          <div class="op-desc">Restrict results to specific domain or TLD</div>
+          <div class="op-example">site:myshopify.com "women's fashion"</div>
+        </div>
+        <div class="op-card">
+          <div class="op-syntax">intitle:"phrase"</div>
+          <div class="op-desc">Page title must contain exact phrase</div>
+          <div class="op-example">intitle:"fashion boutique" intitle:"shop"</div>
+        </div>
+        <div class="op-card">
+          <div class="op-syntax">inurl:path</div>
+          <div class="op-desc">URL must contain this path or keyword</div>
+          <div class="op-example">inurl:collections fashion UAE</div>
+        </div>
+        <div class="op-card">
+          <div class="op-syntax">intext:"phrase"</div>
+          <div class="op-desc">Page body must contain exact phrase</div>
+          <div class="op-example">intext:"add to cart" intext:"free shipping"</div>
+        </div>
+        <div class="op-card">
+          <div class="op-syntax">-keyword</div>
+          <div class="op-desc">Exclude pages containing this word</div>
+          <div class="op-example">fashion brand online -amazon -etsy -ebay</div>
+        </div>
+        <div class="op-card">
+          <div class="op-syntax">OR</div>
+          <div class="op-desc">Match either term (use CAPS)</div>
+          <div class="op-example">fashion brand UAE OR Dubai OR KSA</div>
+        </div>
+        <div class="op-card">
+          <div class="op-syntax">"exact phrase"</div>
+          <div class="op-desc">Results must contain exact phrase</div>
+          <div class="op-example">"powered by Shopify" fashion UAE</div>
+        </div>
+        <div class="op-card">
+          <div class="op-syntax">filetype:type</div>
+          <div class="op-desc">Find specific file types (pdf, csv, xlsx)</div>
+          <div class="op-example">fashion brands UAE filetype:csv</div>
+        </div>
+        <div class="op-card">
+          <div class="op-syntax">related:domain.com</div>
+          <div class="op-desc">Sites similar to this domain</div>
+          <div class="op-example">related:fashionnova.com</div>
+        </div>
+        <div class="op-card">
+          <div class="op-syntax">cache:domain.com</div>
+          <div class="op-desc">View Google's cached version of page</div>
+          <div class="op-example">cache:brandname.com/contact</div>
+        </div>
+        <div class="op-card">
+          <div class="op-syntax">after:YYYY-MM-DD</div>
+          <div class="op-desc">Only results published after this date</div>
+          <div class="op-example">fashion brand launch after:2022-01-01</div>
+        </div>
+        <div class="op-card">
+          <div class="op-syntax">before:YYYY-MM-DD</div>
+          <div class="op-desc">Only results published before this date</div>
+          <div class="op-example">fashion brand UAE before:2024-01-01</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-header">
+        <div class="subsection-title"><span class="dot" style="background:#f59e0b"></span> Power Combo Queries (Ready to Use in Google)</div>
+      </div>
+      <div class="tips-box">
+        <div class="tips-box-title">⚡ Copy these directly into Google (manual use — not for scraper)</div>
+        <ul>
+          <li>These are high-precision combos — each should return <50 very targeted results</li>
+          <li>Work through the full result list before moving to the next query</li>
+          <li>For UAE, also try with .ae TLD filtering</li>
+        </ul>
+      </div>
+      <div class="query-block">
+        <div class="query-block-header">
+          <div class="query-block-label"><span class="qtype-badge badge-operator">OPERATOR COMBOS</span> Email Discovery Focus</div>
+          <button class="copy-btn" onclick="copyBlock(this)">Copy List</button>
+        </div>
+        <div class="query-list">
+          <div class="query-item"><span class="q-arrow">›</span>"women's fashion" "contact@" site:myshopify.com</div>
+          <div class="query-item"><span class="q-arrow">›</span>"skincare brand" "hello@" OR "info@" online store</div>
+          <div class="query-item"><span class="q-arrow">›</span>intitle:"contact" "fashion" "email us" UAE -directory</div>
+          <div class="query-item"><span class="q-arrow">›</span>"beauty brand" "write to us" OR "email us" online</div>
+          <div class="query-item"><span class="q-arrow">›</span>site:.ae "fashion" intitle:"contact" "email"</div>
+          <div class="query-item"><span class="q-arrow">›</span>"ecommerce" "DTC" "contact@" fashion brand 2024</div>
+          <div class="query-item"><span class="q-arrow">›</span>"clothing brand" "get in touch" "email" -amazon -ebay</div>
+        </div>
+      </div>
+
+      <div class="query-block">
+        <div class="query-block-header">
+          <div class="query-block-label"><span class="qtype-badge badge-operator">OPERATOR COMBOS</span> Shopify Detection</div>
+          <button class="copy-btn" onclick="copyBlock(this)">Copy List</button>
+        </div>
+        <div class="query-list">
+          <div class="query-item"><span class="q-arrow">›</span>"powered by Shopify" "women's fashion" UAE</div>
+          <div class="query-item"><span class="q-arrow">›</span>site:myshopify.com fashion clothing UAE OR Dubai</div>
+          <div class="query-item"><span class="q-arrow">›</span>site:myshopify.com "modest fashion" OR "abaya"</div>
+          <div class="query-item"><span class="q-arrow">›</span>site:myshopify.com skincare "add to cart" UAE</div>
+          <div class="query-item"><span class="q-arrow">›</span>inurl:myshopify beauty brand UAE</div>
+          <div class="query-item"><span class="q-arrow">›</span>"shopify" "fashion brand" UAE "free shipping"</div>
+        </div>
+      </div>
+
+      <div class="query-block">
+        <div class="query-block-header">
+          <div class="query-block-label"><span class="qtype-badge badge-operator">OPERATOR COMBOS</span> Intent Signal Combos</div>
+          <button class="copy-btn" onclick="copyBlock(this)">Copy List</button>
+        </div>
+        <div class="query-list">
+          <div class="query-item"><span class="q-arrow">›</span>"fashion brand" "hiring" "social media" OR "paid ads" USA 2024</div>
+          <div class="query-item"><span class="q-arrow">›</span>"clothing brand" "looking for" digital marketing agency</div>
+          <div class="query-item"><span class="q-arrow">›</span>"ecommerce brand" "raised" OR "funding" 2024 fashion</div>
+          <div class="query-item"><span class="q-arrow">›</span>"beauty brand" "new launch" OR "new collection" 2024 UAE</div>
+          <div class="query-item"><span class="q-arrow">›</span>"apparel brand" "scaling" OR "growing" DTC USA</div>
+        </div>
+      </div>
+    </div>
+  </div><!-- end operators -->
+
+
+  <!-- ══════════════════════════════════════════════ MAPS -->
+  <div id="section-maps" class="section-content">
+    <div class="section-heading">
+      <h2>📍 Google Maps Strategy</h2>
+      <p>Google Maps is an underused lead source. Physical stores almost always have a web presence. The data is structured (business name, phone, website, hours, reviews) and requires zero scraping — just export. Filter for review count (50+ = established) and look for website links.</p>
+    </div>
+
+    <div class="tips-box">
+      <div class="tips-box-title">📋 Google Maps Extraction Process</div>
+      <ul>
+        <li>Search query in Maps → filter by "Has website" → screenshot + manual extraction</li>
+        <li>Export via outscraper.com or PhantomBuster Google Maps Extractor (both legal, both cheap)</li>
+        <li>Filter exported list: reviews > 30, has website, business type = retail/brand</li>
+        <li>Then run those websites through your lead gen pipeline for email + enrichment</li>
+        <li>Maps data = company name + phone + website → scraper handles the rest</li>
+      </ul>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-header">
+        <div class="subsection-title"><span class="dot" style="background:#34d399"></span> UAE / Dubai — Maps Queries by Category</div>
+      </div>
+      <div class="query-block">
+        <div class="query-block-header">
+          <div class="query-block-label"><span class="qtype-badge badge-maps">GOOGLE MAPS</span> Dubai & Abu Dhabi — All Ecom-Adjacent Verticals</div>
+          <button class="copy-btn" onclick="copyBlock(this)">Copy List</button>
+        </div>
+        <div class="query-list">
+          <div class="query-item"><span class="q-arrow">›</span>women's clothing boutique Dubai</div>
+          <div class="query-item"><span class="q-arrow">›</span>fashion brand store JBR Dubai</div>
+          <div class="query-item"><span class="q-arrow">›</span>modest fashion store Dubai Mall</div>
+          <div class="query-item"><span class="q-arrow">›</span>abaya store Dubai Marina</div>
+          <div class="query-item"><span class="q-arrow">›</span>skincare brand store Dubai</div>
+          <div class="query-item"><span class="q-arrow">›</span>luxury fashion boutique DIFC Dubai</div>
+          <div class="query-item"><span class="q-arrow">›</span>home decor store Dubai</div>
+          <div class="query-item"><span class="q-arrow">›</span>artisan food store Dubai</div>
+          <div class="query-item"><span class="q-arrow">›</span>accessories brand store Dubai</div>
+          <div class="query-item"><span class="q-arrow">›</span>gifts and gifting store UAE</div>
+          <div class="query-item"><span class="q-arrow">›</span>cosmetics brand store Abu Dhabi</div>
+          <div class="query-item"><span class="q-arrow">›</span>jewelry brand store Dubai Gold Souk</div>
+          <div class="query-item"><span class="q-arrow">›</span>activewear store Dubai</div>
+          <div class="query-item"><span class="q-arrow">›</span>streetwear store Dubai</div>
+          <div class="query-item"><span class="q-arrow">›</span>kids clothing brand store Dubai</div>
+          <div class="query-item"><span class="q-arrow">›</span>online brand with store Dubai</div>
+        </div>
+      </div>
+
+      <div class="query-block">
+        <div class="query-block-header">
+          <div class="query-block-label"><span class="qtype-badge badge-maps">GOOGLE MAPS</span> Saudi Arabia — Maps Queries</div>
+          <button class="copy-btn" onclick="copyBlock(this)">Copy List</button>
+        </div>
+        <div class="query-list">
+          <div class="query-item"><span class="q-arrow">›</span>women's fashion boutique Riyadh</div>
+          <div class="query-item"><span class="q-arrow">›</span>abaya brand store Riyadh</div>
+          <div class="query-item"><span class="q-arrow">›</span>clothing brand Jeddah</div>
+          <div class="query-item"><span class="q-arrow">›</span>modest fashion store Saudi Arabia</div>
+          <div class="query-item"><span class="q-arrow">›</span>beauty brand store Riyadh</div>
+          <div class="query-item"><span class="q-arrow">›</span>skincare store Jeddah</div>
+          <div class="query-item"><span class="q-arrow">›</span>luxury fashion boutique Riyadh</div>
+          <div class="query-item"><span class="q-arrow">›</span>gifts brand store Riyadh</div>
+        </div>
+      </div>
+
+      <div class="query-block">
+        <div class="query-block-header">
+          <div class="query-block-label"><span class="qtype-badge badge-maps">GOOGLE MAPS</span> USA — City-Level Maps Queries</div>
+          <button class="copy-btn" onclick="copyBlock(this)">Copy List</button>
+        </div>
+        <div class="query-list">
+          <div class="query-item"><span class="q-arrow">›</span>women's clothing boutique New York City</div>
+          <div class="query-item"><span class="q-arrow">›</span>fashion brand store Los Angeles</div>
+          <div class="query-item"><span class="q-arrow">›</span>streetwear store NYC</div>
+          <div class="query-item"><span class="q-arrow">›</span>sustainable fashion brand store LA</div>
+          <div class="query-item"><span class="q-arrow">›</span>skincare brand boutique New York</div>
+          <div class="query-item"><span class="q-arrow">›</span>beauty brand store Miami</div>
+          <div class="query-item"><span class="q-arrow">›</span>clothing brand Chicago</div>
+          <div class="query-item"><span class="q-arrow">›</span>activewear store Atlanta</div>
+          <div class="query-item"><span class="q-arrow">›</span>indie fashion boutique San Francisco</div>
+          <div class="query-item"><span class="q-arrow">›</span>women's fashion store Houston</div>
+          <div class="query-item"><span class="q-arrow">›</span>DTC brand pop-up store NYC</div>
+        </div>
+      </div>
+    </div>
+  </div><!-- end maps -->
+
+
+  <!-- ══════════════════════════════════════════════ FULL CONFIG -->
+  <div id="section-config" class="section-content">
+    <div class="section-heading">
+      <h2>📦 Full config.py SEARCH_QUERIES Block</h2>
+      <p>Complete production-ready config block. Replace the SEARCH_QUERIES list in your config.py with this. Curated to ~80 high-signal queries — enough volume without hammering rate limits. Adjust by commenting out verticals you don't want.</p>
+    </div>
+
+    <div class="query-block">
+      <div class="query-block-header">
+        <div class="query-block-label"><span class="qtype-badge badge-bing">BING/DDG SAFE</span> Full Production SEARCH_QUERIES — 80 queries across all verticals</div>
+        <button class="copy-btn" onclick="copyBlock(this)">Copy Full Block</button>
+      </div>
+      <div class="python-block"><span class="kw">SEARCH_QUERIES</span> = [
+
+    <span class="cmt"># ── FASHION: USA ─────────────────────────────────────────</span>
+    <span class="str">"women's clothing brand USA online store"</span>,
+    <span class="str">"women's fashion boutique online USA"</span>,
+    <span class="str">"female fashion brand Shopify USA"</span>,
+    <span class="str">"streetwear brand online store USA"</span>,
+    <span class="str">"men's fashion brand Shopify store USA"</span>,
+    <span class="str">"activewear brand online store USA"</span>,
+    <span class="str">"athleisure clothing brand ecommerce"</span>,
+    <span class="str">"women's DTC fashion brand United States"</span>,
+    <span class="str">"independent clothing brand online USA"</span>,
+    <span class="str">"sustainable fashion brand ecommerce USA"</span>,
+
+    <span class="cmt"># ── FASHION: UAE + Middle East ───────────────────────────</span>
+    <span class="str">"women's fashion brand online UAE"</span>,
+    <span class="str">"modest fashion brand UAE online store"</span>,
+    <span class="str">"abaya brand online store UAE"</span>,
+    <span class="str">"Dubai fashion brand ecommerce"</span>,
+    <span class="str">"hijab fashion brand online UAE"</span>,
+    <span class="str">"UAE fashion brand Shopify store"</span>,
+    <span class="str">"fashion brand online store Saudi Arabia"</span>,
+    <span class="str">"women's clothing brand KSA ecommerce"</span>,
+    <span class="str">"GCC fashion brand online store"</span>,
+    <span class="str">"Gulf women's fashion ecommerce"</span>,
+
+    <span class="cmt"># ── BEAUTY: USA ──────────────────────────────────────────</span>
+    <span class="str">"skincare brand online store USA"</span>,
+    <span class="str">"natural skincare brand ecommerce US"</span>,
+    <span class="str">"DTC skincare brand Shopify USA"</span>,
+    <span class="str">"clean beauty brand online store"</span>,
+    <span class="str">"indie skincare brand online USA"</span>,
+    <span class="str">"vegan skincare brand online USA"</span>,
+    <span class="str">"indie makeup brand online store USA"</span>,
+    <span class="str">"Korean skincare brand online USA"</span>,
+
+    <span class="cmt"># ── BEAUTY: UAE + Middle East ────────────────────────────</span>
+    <span class="str">"beauty brand online store UAE"</span>,
+    <span class="str">"skincare brand ecommerce Dubai"</span>,
+    <span class="str">"halal cosmetics brand online UAE"</span>,
+    <span class="str">"natural beauty brand UAE Shopify"</span>,
+    <span class="str">"luxury skincare brand Dubai online"</span>,
+    <span class="str">"halal beauty brand ecommerce Saudi Arabia"</span>,
+    <span class="str">"oud perfume brand online store UAE"</span>,
+    <span class="str">"Arabic skincare brand online store"</span>,
+
+    <span class="cmt"># ── LUXURY ───────────────────────────────────────────────</span>
+    <span class="str">"luxury fashion brand online store"</span>,
+    <span class="str">"premium clothing brand ecommerce USA"</span>,
+    <span class="str">"designer brand online store UAE"</span>,
+    <span class="str">"luxury accessories brand ecommerce"</span>,
+    <span class="str">"bespoke fashion brand online store"</span>,
+    <span class="str">"premium handbag brand online store"</span>,
+    <span class="str">"luxury jewelry brand ecommerce"</span>,
+    <span class="str">"high end fashion brand online store UAE"</span>,
+    <span class="str">"premium gifting brand ecommerce UAE"</span>,
+    <span class="str">"luxury candle brand ecommerce"</span>,
+
+    <span class="cmt"># ── GENERAL ECOM ─────────────────────────────────────────</span>
+    <span class="str">"DTC brand online store USA"</span>,
+    <span class="str">"direct to consumer brand ecommerce"</span>,
+    <span class="str">"Shopify brand USA free shipping"</span>,
+    <span class="str">"small ecommerce brand Shopify USA"</span>,
+    <span class="str">"food brand online store USA"</span>,
+    <span class="str">"coffee brand ecommerce Shopify"</span>,
+    <span class="str">"pet products brand online store USA"</span>,
+    <span class="str">"dog accessories brand ecommerce"</span>,
+    <span class="str">"baby clothing brand online USA"</span>,
+    <span class="str">"organic baby brand ecommerce"</span>,
+
+    <span class="cmt"># ── HOME & LIVING ─────────────────────────────────────────</span>
+    <span class="str">"home decor brand online store USA"</span>,
+    <span class="str">"luxury home decor brand UAE"</span>,
+    <span class="str">"candle brand ecommerce USA Shopify"</span>,
+    <span class="str">"artisan home goods brand online store"</span>,
+    <span class="str">"home accessories brand online Dubai"</span>,
+    <span class="str">"sustainable home brand ecommerce"</span>,
+    <span class="str">"Ramadan gifting brand online UAE"</span>,
+
+    <span class="cmt"># ── HEALTH & WELLNESS ─────────────────────────────────────</span>
+    <span class="str">"supplement brand online store USA"</span>,
+    <span class="str">"DTC wellness brand Shopify USA"</span>,
+    <span class="str">"protein powder brand ecommerce DTC"</span>,
+    <span class="str">"vitamin brand online store USA"</span>,
+    <span class="str">"collagen brand ecommerce"</span>,
+    <span class="str">"wellness brand online store UAE"</span>,
+    <span class="str">"halal supplement brand UAE online"</span>,
+
+    <span class="cmt"># ── PLATFORM SPECIFIC ────────────────────────────────────</span>
+    <span class="str">"Shopify women's fashion brand USA"</span>,
+    <span class="str">"Shopify clothing brand UAE"</span>,
+    <span class="str">"Shopify apparel store Middle East"</span>,
+    <span class="str">"WooCommerce fashion brand online store"</span>,
+    <span class="str">"Shopify Plus fashion brand"</span>,
+
+    <span class="cmt"># ── INTENT SIGNALS ───────────────────────────────────────</span>
+    <span class="str">"emerging fashion brand online USA"</span>,
+    <span class="str">"fashion startup raised funding 2024"</span>,
+    <span class="str">"clothing brand new collection 2024"</span>,
+    <span class="str">"DTC brand scaling ecommerce USA"</span>,
+    <span class="str">"growing ecommerce brand UAE online"</span>,
+]</div>
+    </div>
+
+    <div class="tips-box" style="margin-top:24px">
+      <div class="tips-box-title">⚙️ Rotation Strategy — Don't run all 80 at once</div>
+      <ul>
+        <li>Split into batches of 20 queries max per run → rotate daily to avoid IP patterns</li>
+        <li>Run US queries Monday/Wednesday, ME queries Tuesday/Thursday, platform queries Friday</li>
+        <li>Add new queries from this document monthly to refresh the URL pool</li>
+        <li>Track which query types yield the most A-tier leads → double down on those</li>
+      </ul>
+    </div>
+  </div><!-- end config -->
+
+</div><!-- end container -->
+
+<script>
+  function showSection(id) {
+    document.querySelectorAll('.section-content').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.section-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('section-' + id).classList.add('active');
+    event.target.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function showPTab(btn, section, tab) {
+    const container = btn.closest('.section-content') || document;
+    container.querySelectorAll('.ptab').forEach(t => t.classList.remove('active'));
+    container.querySelectorAll('.ptab-content').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    const content = document.getElementById(section + '-' + tab);
+    if (content) content.classList.add('active');
+  }
+
+  function copyBlock(btn) {
+    const block = btn.closest('.query-block');
+    // Try python block first
+    const pyBlock = block.querySelector('.python-block');
+    const queryItems = block.querySelectorAll('.query-item');
+
+    let text = '';
+    if (pyBlock) {
+      text = pyBlock.innerText || pyBlock.textContent;
+    } else {
+      const queries = Array.from(queryItems).map(q => {
+        const txt = q.textContent.replace('›', '').trim();
+        return `"${txt}"`;
+      });
+      text = queries.join(',\n');
+    }
+
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = '✓ Copied';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = 'Copy Array';
+        btn.classList.remove('copied');
+      }, 2200);
+    }).catch(() => {
+      // Fallback
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      btn.textContent = '✓ Copied';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = 'Copy Array';
+        btn.classList.remove('copied');
+      }, 2200);
+    });
+  }
+</script>
+</body>
+</html>
